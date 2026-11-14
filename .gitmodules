@@ -16,3 +16,12 @@
 [submodule "unsloop-ui"]
 	path = unsloop-ui
 	url = https://github.com/heydamir/unslop.git
+[submodule "system-design-skills"]
+	path = system-design-skills
+	url = https://github.com/proyecto26/system-design-skills.git
+[submodule "claude-skills"]
+	path = claude-skills
+	url = https://github.com/Jeffallan/claude-skills.git
+[submodule "designer-skills"]
+	path = designer-skills
+	url = https://github.com/Owl-Listener/designer-skills.git

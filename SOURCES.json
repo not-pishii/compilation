@@ -7,13 +7,14 @@
   "target": "~/.config/opencode/opencode.json (global config)",
   "notes": [
     "This repository holds no skill copies. It is a settings package: submodule pins plus the skills.paths list that points OpenCode at them.",
-    "The six upstream repositories are git submodules in the repository root and must be fetched, otherwise the configured paths are empty.",
+    "The ten upstream repositories are git submodules in the repository root and must be fetched, otherwise the configured paths are empty.",
     "unslop-ui does not load from the submodule worktree. Upstream ships skills/unslop, and the skill ID is the directory name, so it would shadow the prose unsloop. It is installed as a copy into ~/.config/opencode/skills/unslop-ui, which is a default discovery root and takes no config entry. The submodule stays the pinned upstream source; re-copy after bumping it.",
     "skills.json is a fragment to merge into the global opencode.json, not a config file on its own.",
     "All paths are absolute or start with ~/ because relative entries resolve against the current working directory, not the config file.",
     "No configured source points at the repository root, so the upstream repositories checked out there are never scanned for skills; pptx-render is referenced by its own directory.",
     "The one exception to 'no copies' is pptx-render: it has no public upstream repository, so its two files are stored here as the original source.",
-    "The locally patched SKILL.md files for pptx-generator and pptx-from-layouts are not part of this repository; installing from upstream loses those machine notes."
+    "The locally patched SKILL.md files for pptx-generator and pptx-from-layouts are not part of this repository; installing from upstream loses those machine notes.",
+    "system-design-skills, claude-skills and designer-skills are each pinned whole, but skills.json points at the specific skill directories. Do not point at claude-skills/skills or designer-skills root: that would load dozens of unrelated skills."
   ],
   "skills": {
     "pptx-render": {
@@ -94,6 +95,181 @@
       "commit": "a6f121eee5f29c2f74976b75456feae8b66afb3a",
       "license": "CC-BY-4.0",
       "note": "Installed as a copy at ~/.config/opencode/skills/unslop-ui so the ID does not shadow the prose unsloop. No skills.json entry: that directory is discovered by default."
+    },
+    "system-design": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/system-design",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT"
+    },
+    "requirements-scoping": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/requirements-scoping",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT"
+    },
+    "back-of-the-envelope": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/back-of-the-envelope",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT"
+    },
+    "api-design": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/api-design",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT",
+      "note": "Building block inside the system-design loop. For standalone API authoring with OpenAPI output see api-designer."
+    },
+    "service-decomposition": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/service-decomposition",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT"
+    },
+    "data-storage": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/data-storage",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT"
+    },
+    "caching": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/caching",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT"
+    },
+    "blob-store": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/blob-store",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT"
+    },
+    "sequencer": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/sequencer",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT"
+    },
+    "sharded-counters": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/sharded-counters",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT"
+    },
+    "distributed-search": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/distributed-search",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT"
+    },
+    "messaging-streaming": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/messaging-streaming",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT"
+    },
+    "task-scheduling": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/task-scheduling",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT"
+    },
+    "consistency-coordination": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/consistency-coordination",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT"
+    },
+    "resilience-failure": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/resilience-failure",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT"
+    },
+    "observability": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/observability",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT"
+    },
+    "distributed-logging": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/distributed-logging",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT"
+    },
+    "scaling-evolution": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/scaling-evolution",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT"
+    },
+    "dns": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/dns",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT"
+    },
+    "load-balancing": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/load-balancing",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT"
+    },
+    "content-delivery": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/content-delivery",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT"
+    },
+    "architecture-diagram": {
+      "repo": "https://github.com/proyecto26/system-design-skills",
+      "path": "skills/architecture-diagram",
+      "commit": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+      "license": "MIT"
+    },
+    "architecture-designer": {
+      "repo": "https://github.com/Jeffallan/claude-skills",
+      "path": "skills/architecture-designer",
+      "commit": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
+      "license": "MIT"
+    },
+    "microservices-architect": {
+      "repo": "https://github.com/Jeffallan/claude-skills",
+      "path": "skills/microservices-architect",
+      "commit": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
+      "license": "MIT"
+    },
+    "api-designer": {
+      "repo": "https://github.com/Jeffallan/claude-skills",
+      "path": "skills/api-designer",
+      "commit": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
+      "license": "MIT"
+    },
+    "sre-engineer": {
+      "repo": "https://github.com/Jeffallan/claude-skills",
+      "path": "skills/sre-engineer",
+      "commit": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
+      "license": "MIT"
+    },
+    "chaos-engineer": {
+      "repo": "https://github.com/Jeffallan/claude-skills",
+      "path": "skills/chaos-engineer",
+      "commit": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
+      "license": "MIT"
+    },
+    "service-blueprint": {
+      "repo": "https://github.com/Owl-Listener/designer-skills",
+      "path": "ux-strategy/skills/service-blueprint",
+      "commit": "9a6930cf84a822eb458624bd11c61aac5bbdf224",
+      "license": "MIT"
+    },
+    "experience-map": {
+      "repo": "https://github.com/Owl-Listener/designer-skills",
+      "path": "ux-strategy/skills/experience-map",
+      "commit": "9a6930cf84a822eb458624bd11c61aac5bbdf224",
+      "license": "MIT"
     }
   }
 }
