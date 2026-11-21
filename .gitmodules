@@ -25,3 +25,15 @@
 [submodule "designer-skills"]
 	path = designer-skills
 	url = https://github.com/Owl-Listener/designer-skills.git
+[submodule "anthropic-skills"]
+	path = anthropic-skills
+	url = https://github.com/anthropics/skills.git
+[submodule "vercel-agent-skills"]
+	path = vercel-agent-skills
+	url = https://github.com/vercel-labs/agent-skills.git
+[submodule "emil-skills"]
+	path = emil-skills
+	url = https://github.com/emilkowalski/skills.git
+[submodule "marketing-skills"]
+	path = marketing-skills
+	url = https://github.com/coreyhaines31/marketingskills.git

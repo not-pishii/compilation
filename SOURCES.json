@@ -7,14 +7,15 @@
   "target": "~/.config/opencode/opencode.json (global config)",
   "notes": [
     "This repository holds no skill copies. It is a settings package: submodule pins plus the skills.paths list that points OpenCode at them.",
-    "The ten upstream repositories are git submodules in the repository root and must be fetched, otherwise the configured paths are empty.",
+    "The thirteen upstream repositories are git submodules in the repository root and must be fetched, otherwise the configured paths are empty.",
     "unslop-ui does not load from the submodule worktree. Upstream ships skills/unslop, and the skill ID is the directory name, so it would shadow the prose unsloop. It is installed as a copy into ~/.config/opencode/skills/unslop-ui, which is a default discovery root and takes no config entry. The submodule stays the pinned upstream source; re-copy after bumping it.",
     "skills.json is a fragment to merge into the global opencode.json, not a config file on its own.",
     "All paths are absolute or start with ~/ because relative entries resolve against the current working directory, not the config file.",
     "No configured source points at the repository root, so the upstream repositories checked out there are never scanned for skills; pptx-render is referenced by its own directory.",
-    "The one exception to 'no copies' is pptx-render: it has no public upstream repository, so its two files are stored here as the original source.",
+    "The one exception to 'no copies' was pptx-render: it has no public upstream repository, so its two files are stored here as the original source. A second exception is impeccable, vendored for size (see below).",
+    "impeccable is vendored at impeccable/skills/impeccable instead of pinned as a submodule: its upstream repository is roughly 900 MB because it ships a full CLI application, Rust crates and a browser bundle, and a --recurse-submodules install would pay for files no skill reads. The copy keeps the upstream layout so it can be refreshed from .opencode/skills/impeccable with a sparse checkout; see impeccable/README.md.",
     "The locally patched SKILL.md files for pptx-generator and pptx-from-layouts are not part of this repository; installing from upstream loses those machine notes.",
-    "system-design-skills, claude-skills and designer-skills are each pinned whole, but skills.json points at the specific skill directories. Do not point at claude-skills/skills or designer-skills root: that would load dozens of unrelated skills."
+    "system-design-skills, claude-skills, designer-skills, anthropic-skills, vercel-agent-skills, emil-skills and marketing-skills are each pinned whole, but skills.json points at the specific skill directories. Do not point at their skills root: that would load dozens of unrelated skills."
   ],
   "skills": {
     "pptx-render": {
@@ -270,6 +271,39 @@
       "path": "ux-strategy/skills/experience-map",
       "commit": "9a6930cf84a822eb458624bd11c61aac5bbdf224",
       "license": "MIT"
+    },
+    "frontend-design": {
+      "repo": "https://github.com/anthropics/skills",
+      "path": "skills/frontend-design",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "license": "Apache-2.0",
+      "note": "The licence text ships inside the skill directory as LICENSE.txt; the repository root has none."
+    },
+    "web-design-guidelines": {
+      "repo": "https://github.com/vercel-labs/agent-skills",
+      "path": "skills/web-design-guidelines",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "license": "MIT",
+      "note": "Licence is stated in the repository README; there is no LICENSE file."
+    },
+    "emil-design-eng": {
+      "repo": "https://github.com/emilkowalski/skills",
+      "path": "skills/emil-design-eng",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "license": "MIT"
+    },
+    "copywriting": {
+      "repo": "https://github.com/coreyhaines31/marketingskills",
+      "path": "skills/copywriting",
+      "commit": "5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1",
+      "license": "MIT"
+    },
+    "impeccable": {
+      "repo": "https://github.com/pbakaus/impeccable",
+      "path": ".opencode/skills/impeccable",
+      "commit": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+      "license": "Apache-2.0",
+      "note": "Vendored at impeccable/skills/impeccable because the upstream repository is about 900 MB. One skill directory carries the whole critique, polish, audit and animate workflow in reference/."
     }
   }
 }

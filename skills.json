@@ -13,6 +13,11 @@
     "~/projects/compilation/claude-skills/skills/sre-engineer",
     "~/projects/compilation/claude-skills/skills/chaos-engineer",
     "~/projects/compilation/designer-skills/ux-strategy/skills/service-blueprint",
-    "~/projects/compilation/designer-skills/ux-strategy/skills/experience-map"
+    "~/projects/compilation/designer-skills/ux-strategy/skills/experience-map",
+    "~/projects/compilation/anthropic-skills/skills/frontend-design",
+    "~/projects/compilation/vercel-agent-skills/skills/web-design-guidelines",
+    "~/projects/compilation/emil-skills/skills/emil-design-eng",
+    "~/projects/compilation/marketing-skills/skills/copywriting",
+    "~/projects/compilation/impeccable/skills/impeccable"
   ]
 }
