@@ -1,7 +1,7 @@
 {
   "install": [
     "git clone --recurse-submodules https://github.com/not-pishii/compilation.git ~/projects/compilation",
-    "cp -r ~/projects/compilation/unslop-ui/skills/unslop ~/.config/opencode/skills/unslop-ui",
+    "cp -r ~/projects/compilation/unsloop-ui/skills/unslop ~/.config/opencode/skills/unslop-ui",
     "merge skills.json into ~/.config/opencode/opencode.json"
   ],
   "target": "~/.config/opencode/opencode.json (global config)",
@@ -14,7 +14,7 @@
     "No configured source points at the repository root, so the upstream repositories checked out there are never scanned for skills; pptx-render is referenced by its own directory.",
     "The one exception to 'no copies' is pptx-render: it has no public upstream repository, so its two files are stored here as the original source.",
     "The locally patched SKILL.md files for pptx-generator and pptx-from-layouts are not part of this repository; installing from upstream loses those machine notes.",
-    "system-design-skills, claude-skills and designer-skills are each pinned whole, but skills.json points at the specific skill directories. Do not point at claude-skills/skills or designer-skills root: that would load dozens of unrelated skills."
+    "system-design-skills, claude-skills and designer-skills are each pinned whole, but skills.json points at the specific skill directories. Do not point at claude-skills/plugin/skills or designer-skills root: that would load dozens of unrelated skills."
   ],
   "skills": {
     "pptx-render": {
