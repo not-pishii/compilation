@@ -1,7 +1,7 @@
 {
   "install": [
     "git clone --recurse-submodules https://github.com/not-pishii/compilation.git ~/projects/compilation",
-    "cp -r ~/projects/compilation/unslop-ui/skills/unslop ~/.config/opencode/skills/unslop-ui",
+    "cp -r ~/projects/compilation/unsloop-ui/skills/unslop ~/.config/opencode/skills/unslop-ui",
     "merge skills.json into ~/.config/opencode/opencode.json"
   ],
   "target": "~/.config/opencode/opencode.json (global config)",
@@ -15,7 +15,7 @@
     "The one exception to 'no copies' was pptx-render: it has no public upstream repository, so its two files are stored here as the original source. A second exception is impeccable, vendored for size (see below).",
     "impeccable is vendored at impeccable/skills/impeccable instead of pinned as a submodule: its upstream repository is roughly 900 MB because it ships a full CLI application, Rust crates and a browser bundle, and a --recurse-submodules install would pay for files no skill reads. The copy keeps the upstream layout so it can be refreshed from .opencode/skills/impeccable with a sparse checkout; see impeccable/README.md.",
     "The locally patched SKILL.md files for pptx-generator and pptx-from-layouts are not part of this repository; installing from upstream loses those machine notes.",
-    "system-design-skills, claude-skills, designer-skills, anthropic-skills, vercel-agent-skills, emil-skills and marketing-skills are each pinned whole, but skills.json points at the specific skill directories. Do not point at their skills root: that would load dozens of unrelated skills."
+    "system-design-skills, claude-skills, designer-skills, anthropic-skills, emil-skills and marketing-skills are each pinned whole, but skills.json points at the specific skill directories. Do not point at claude-skills/plugin/skills or designer-skills root: that would load dozens of unrelated skills."
   ],
   "skills": {
     "pptx-render": {
